@@ -51,7 +51,7 @@ impl<'a> Console<'a> {
     pub fn put_char(&mut self, c: char) {
         match c {
             '\n' => self.new_line(),
-            '\r' => self.cursor.carriage_return(),
+            '\r' => self.carriage_return(),
             _ => {
                 let glyph = self.font.get_glyph(c);
                 self.draw_glyph(&glyph);
@@ -73,6 +73,10 @@ impl<'a> Console<'a> {
 
     pub fn new_line(&mut self) {
         self.cursor.new_line();
+    }
+
+    pub fn carriage_return(&mut self) {
+        self.cursor.carriage_return();
     }
 
     pub fn print_char_set(&mut self) {
