@@ -34,13 +34,14 @@ impl Cursor {
         self.cell_h
     }
 
+    #[inline]
     pub fn carriage_return(&mut self) {
         self.x = 0;
     }
 
     pub fn new_line(&mut self) {
         self.y += self.cell_h;
-        self.x = 0;
+        self.carriage_return();
     }
 
     pub fn advance(&mut self) {
