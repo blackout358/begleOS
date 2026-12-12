@@ -1,7 +1,3 @@
-const FONT_HEIGHT: usize = 16;
-// Add 4 pixels of "gap"
-// const TOTAL_LINE_HEIGHT: usize = FONT_HEIGHT + LINE_SPACING;
-
 pub struct Cursor {
     pub x: usize,
     pub y: usize,
@@ -43,7 +39,7 @@ impl Cursor {
     }
 
     pub fn new_line(&mut self) {
-        self.y += FONT_HEIGHT;
+        self.y += self.cell_h;
         self.x = 0;
     }
 
