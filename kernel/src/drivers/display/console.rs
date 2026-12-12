@@ -48,12 +48,6 @@ impl<'a> Console<'a> {
         self.cursor.reset();
     }
 
-    pub fn put_str(&mut self, string_to_put: &'a str) {
-        for c in string_to_put.chars() {
-            self.put_char(c);
-        }
-    }
-
     pub fn put_char(&mut self, c: char) {
         match c {
             '\n' => self.new_line(),
@@ -81,7 +75,6 @@ impl<'a> Console<'a> {
         self.cursor.new_line();
     }
 
-    /// Handy test: prints all 256 glyphs.
     pub fn print_char_set(&mut self) {
         for n in 0..=255u8 {
             self.put_char(n as char);

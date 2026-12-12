@@ -2,6 +2,9 @@
 #![no_main]
 
 pub mod drivers;
+
+use core::fmt::Write;
+
 use bootloader_api::{BootInfo, entry_point};
 
 use crate::drivers::display::{
@@ -19,9 +22,9 @@ fn kernel_main(bootinfo: &'static mut BootInfo) -> ! {
         let mut console = Console::new(display, font);
         console.print_char_set();
         console.new_line();
-        console.put_char('3');
-        console.put_str("\nHello Begle!\n");
-        console.put_str("\nIt is 2026-12-12 00:39\n");
+        let _ = console.write_char('3');
+        let _ = console.write_str("\nHello Begle!\n");
+        let _ = console.write_str("\nIt is 2026-12-12 00:39\n");
     }
 
     loop {
