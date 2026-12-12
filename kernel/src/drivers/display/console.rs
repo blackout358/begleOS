@@ -61,8 +61,8 @@ impl<'a> Console<'a> {
     }
 
     fn draw_glyph(&mut self, glyph: &[u8]) {
-        for row in 0..16 {
-            for col in 0..8 {
+        for row in 0..self.font.height() {
+            for col in 0..self.font.width() {
                 if glyph[row] & (0x80 >> col) != 0 {
                     self.display
                         .draw_pixel(self.cursor.x + col, self.cursor.y + row, self.fg);
