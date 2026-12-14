@@ -41,4 +41,8 @@ impl<'a> Font<'a> {
     pub fn height(&self) -> usize {
         self.height
     }
+
+    pub fn get_font_count(&self) -> usize {
+        self.count
+    }
 }
