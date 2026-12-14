@@ -80,7 +80,7 @@ impl<'a> Console<'a> {
     }
 
     pub fn print_char_set(&mut self) {
-        for n in 0..=255u8 {
+        for n in 0..=self.font.get_font_count() as u8 {
             self.put_char(n as char);
         }
     }
@@ -93,4 +93,18 @@ impl fmt::Write for Console<'_> {
         }
         Ok(())
     }
+}
+
+#[macro_export]
+macro_rules! println {
+    ($($arg:tt)*) => {
+        let _ = write!($crate::drivers::display::console::Console, $($arg)*);
+        let _ = write!($crate::print::GenericWriter, "\n");
+    };
+}
+#[macro_export]
+macro_rules! kprint {
+    ($($arg:tt)*) => {
+        let _ = write!($crate::print::GenericWriter, $($arg)*);
+    };
 }
