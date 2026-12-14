@@ -2,6 +2,7 @@
 #![no_main]
 
 pub mod drivers;
+pub mod library;
 
 use core::fmt::Write;
 
