@@ -22,9 +22,11 @@ fn kernel_main(bootinfo: &'static mut BootInfo) -> ! {
         let mut console = Console::new(display, font);
         console.print_char_set();
         console.new_line();
-        let _ = console.write_char('3');
-        let _ = console.write_str("\nHello Begle!\n");
-        let _ = console.write_str("\nIt is 2026-12-12 00:39\n");
+        console.print_char_set();
+        let usize_size = usize::MAX;
+
+        console.write_char('3');
+        println!("Hello");
     }
 
     loop {
