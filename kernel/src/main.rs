@@ -26,7 +26,12 @@ fn kernel_main(bootinfo: &'static mut BootInfo) -> ! {
         let usize_size = usize::MAX;
 
         console.write_char('3');
-        println!("Hello");
+        // println!("Hello");
+        let number = 6_u8;
+        // console.write_char(number);
+
+        let number_formatted = format_args!("{}", number);
+        console.write_fmt(number_formatted);
     }
 
     loop {
