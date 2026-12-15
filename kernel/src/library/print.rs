@@ -1,42 +1,28 @@
-use core::fmt;
-use core::sync::atomic::AtomicUsize;
+use core::fmt::{self, Write};
 
-use crate::drivers::display::console::Console;
+static mut PRINTER: Option<*mut dyn Write> = None;
 
-// use crate::spin_lock::Spinlock;
+pub fn set_printer(w: &mut (dyn Write + 'static)) {
+    unsafe { PRINTER = Some(w) };
+}
 
-static mut PRINT_FN: Option<fn(*mut (), &str)> = None;
-static mut PRINT_CTX: *mut () = core::ptr::null_mut();
-
-pub struct GenericWriter;
-impl fmt::Write for GenericWriter {
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        unsafe {
-            if let Some(f) = PRINT_FN {
-                f(PRINT_CTX, s);
-            }
+pub fn _print(args: fmt::Arguments) {
+    unsafe {
+        if let Some(w) = PRINTER {
+            let _ = (*w).write_fmt(args);
         }
-        Ok(())
     }
 }
 
-pub fn set_print_function(f: fn(*mut (), &str), ctx: *mut ()) {
-    unsafe {
-        PRINT_FN = Some(f);
-        PRINT_CTX = ctx;
-    }
+#[macro_export]
+macro_rules! print {
+    ($($arg:tt)*) => { $crate::library::print::_print(format_args!($($arg)*)) };
 }
 
 #[macro_export]
 macro_rules! println {
+    () => { $crate::print!("\n") };
     ($($arg:tt)*) => {
-        let _ = write!($crate::library::print::GenericWriter, $($arg)*);
-        let _ = write!($crate::library::print::GenericWriter, "\n");
-    };
-}
-#[macro_export]
-macro_rules! print {
-    ($($arg:tt)*) => {
-        let _ = write!($crate::library::print::GenericWriter, $($arg)*);
+        $crate::library::print::_print(format_args!("{}\n", format_args!($($arg)*)))
     };
 }
