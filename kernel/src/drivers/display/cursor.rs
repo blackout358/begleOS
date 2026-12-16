@@ -46,7 +46,7 @@ impl Cursor {
 
     pub fn advance(&mut self) {
         self.x += self.cell_w;
-        if self.x >= self.screen_w {
+        if self.x + self.cell_w > self.screen_w {
             self.new_line();
         }
     }
