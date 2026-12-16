@@ -64,7 +64,7 @@ impl<'a> DisplayDriver<'a> {
 
         let raw_pixel = self.format_pixel(colour);
 
-        let offset = (y * self.stride + x) * 4;
+        let offset = (y * self.stride + x) * BYTES_PER_PIXEL;
 
         self.buffer[offset..offset + BYTES_PER_PIXEL].copy_from_slice(&raw_pixel);
     }
