@@ -28,6 +28,18 @@ fn kernel_main(bootinfo: &'static mut BootInfo) -> ! {
 
         set_printer(&mut console);
 
+        let u_max = usize::MAX;
+        let mut u_mut = u_max;
+        let mut count = 0;
+
+        while u_mut != 0 {
+            count += 1;
+            u_mut >>= 1;
+        }
+
+        println!("usize max: {}", u_max);
+        println!("Bit Count: {}", count);
+
         println!("Hello");
         let usize_max = usize::MAX;
         println!("{}", usize_max);
